@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>景区微短剧案例</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#fdfbf7;
+    --ink:#1c1917; --muted:#57534e; --faint:#78716c;
+    --line:#e7e0d4; --line2:#d6cdbb;
+    --navy:#1e3a5f; --navy-ink:#162c47;
+    --rust:#9a3412; --rust-bg:#fff1e8;
+    --gold:#92400e; --gold-bg:#fef3c7;
+    --green:#166534; --green-bg:#dcfce7;
+    --red:#991b1b; --red-bg:#fee2e2;
+    --shadow:0 1px 3px rgba(28,25,23,.06),0 8px 24px rgba(28,25,23,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1216; --surface:#171b21; --surface2:#1c2129;
+      --ink:#f5f1e8; --muted:#c9c2b4; --faint:#9a958a;
+      --line:#2a2f38; --line2:#3a404c;
+      --navy:#7aa7d9; --navy-ink:#a8c6ea;
+      --rust:#fb923c; --rust-bg:#2b1d12;
+      --gold:#fbbf24; --gold-bg:#2b2110;
+      --green:#86efac; --green-bg:#12291a;
+      --red:#fca5a5; --red-bg:#2b1515;
+      --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--navy);text-underline-offset:3px}
+  button,[role="button"],summary{min-height:44px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+
+  /* Header */
+  .top{padding:36px 0 8px}
+  .topline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+  .topline .dot{width:3px;height:3px;border-radius:50%;background:var(--faint)}
+  h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(30px,6vw,48px);line-height:1.15;margin:0 0 14px;letter-spacing:.01em}
+  h1 .q{color:var(--rust)}
+  .lead{font-size:17px;line-height:1.8;color:var(--ink);max-width:760px;margin:0}
+  .lead strong{background:linear-gradient(transparent 62%, var(--gold-bg) 62%);padding:0 2px}
+  .meta{margin-top:14px;font-size:13px;color:var(--faint)}
+
+  /* Correction */
+  .correct{margin-top:22px;background:var(--surface);border:1px solid var(--line2);border-left:5px solid var(--rust);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow)}
+  .correct h2{margin:0 0 8px;font-size:15px}
+  .correct ul{margin:0;padding-left:20px;font-size:14.5px}
+  .correct li{margin:4px 0}
+  .correct b{color:var(--rust)}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+  @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--navy-ink);color:#fff;border-radius:12px;padding:16px 16px 14px}
+  @media (prefers-color-scheme: dark){.stat{background:#1e3a5f}}
+  .stat .n{font-family:"Noto Serif SC",serif;font-size:30px;font-weight:900;line-height:1}
+  .stat .l{font-size:13px;opacity:.88;margin-top:6px;line-height:1.45}
+
+  .warn{margin-top:14px;font-size:13.5px;color:var(--muted);background:var(--surface2);border:1px dashed var(--line2);border-radius:10px;padding:12px 14px}
+  .warn b{color:var(--ink)}
+
+  /* Filters */
+  .filters{position:sticky;top:0;z-index:20;background:var(--bg);padding:18px 0 10px;margin-top:10px}
+  .filters-inner{display:flex;gap:8px;flex-wrap:wrap}
+  .fbtn{appearance:none;border:1px solid var(--line2);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;min-height:44px}
+  .fbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .fbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  section{margin-top:34px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-head h2{font-family:"Noto Serif SC",serif;font-size:24px;margin:0}
+  .sec-head .sub{font-size:14px;color:var(--muted)}
+  .sec-desc{font-size:14.5px;color:var(--muted);max-width:780px;margin:0 0 16px}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .card.hidden{display:none}
+  .card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .card h3{margin:0;font-size:19px;line-height:1.3}
+  .card h3 .place{display:block;font-size:13px;font-weight:700;color:var(--rust);margin-bottom:3px;letter-spacing:.02em}
+  .badge{flex-shrink:0;font-size:12px;font-weight:800;padding:5px 9px;border-radius:999px;white-space:nowrap}
+  .badge-star{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold)}
+  .badge-ok{background:var(--green-bg);color:var(--green)}
+  .badge-warn{background:var(--red-bg);color:var(--red)}
+  .badge-mut{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+  .fact{font-size:12.5px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted)}
+  .fact b{color:var(--ink)}
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px}
+  .metric{background:var(--surface2);border-radius:10px;padding:10px 12px}
+  .metric .v{font-weight:900;font-size:17px;line-height:1.2}
+  .metric .k{font-size:12px;color:var(--faint);margin-top:2px;line-height:1.4}
+  .card p{font-size:14.5px;margin:6px 0;color:var(--ink)}
+  .card p.note{font-size:13px;color:var(--muted)}
+  .hedge{font-size:13px;color:var(--red);background:var(--red-bg);border-radius:8px;padding:8px 10px;margin-top:8px;line-height:1.55}
+  .hedge.amber{color:var(--gold);background:var(--gold-bg)}
+  .src{margin-top:auto;padding-top:12px;font-size:12.5px;color:var(--faint);border-top:1px solid var(--line);margin-top:12px}
+  .src a{font-size:12.5px;word-break:break-all}
+
+  /* Official accounts */
+  .official{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  @media(max-width:860px){.official{grid-template-columns:1fr}}
+  .verdict{background:var(--ink);color:var(--bg);border-radius:14px;padding:20px}
+  .verdict h3{margin:0 0 8px;font-size:18px;font-family:"Noto Serif SC",serif}
+  .verdict p{font-size:14.5px;margin:0;opacity:.92}
+
+  /* Table */
+  .table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;background:var(--surface2);padding:12px 14px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+  td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+  tr:last-child td{border-bottom:none}
+  @media(max-width:700px){
+    thead{display:none}
+    table,tbody,tr,td{display:block;width:100%}
+    tr{padding:10px 0;border-bottom:1px solid var(--line)}
+    tr:last-child{border-bottom:none}
+    td{border:none;padding:4px 14px}
+    td:first-child{font-weight:800;padding-top:8px}
+    td:last-child{padding-bottom:10px;color:var(--muted);font-size:13px}
+  }
+
+  /* Takeaways */
+  .take{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.take{grid-template-columns:1fr}}
+  .take-card{border-radius:14px;padding:20px;border:1px solid var(--line)}
+  .take-card.good{background:var(--surface);box-shadow:var(--shadow)}
+  .take-card.risk{background:var(--surface2)}
+  .take-card h3{margin:0 0 12px;font-size:17px}
+  .take-card ol,.take-card ul{margin:0;padding-left:20px;font-size:14.5px}
+  .take-card li{margin:10px 0}
+  .take-card li b{display:block;margin-bottom:2px}
+
+  .unverified{background:var(--surface);border:1px dashed var(--line2);border-radius:14px;padding:18px}
+  .unverified h3{margin:0 0 8px;font-size:16px}
+  .unverified p,.unverified li{font-size:14px;color:var(--muted)}
+  .unverified ul{margin:8px 0;padding-left:20px}
+
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+  footer h3{font-size:15px;margin:0 0 10px}
+  footer ol{font-size:13px;color:var(--muted);padding-left:20px;line-height:1.9}
+  footer ol a{word-break:break-all}
+  .foot-note{font-size:13px;color:var(--faint);margin-top:16px;line-height:1.7}
+  .empty{display:none;text-align:center;padding:28px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="topline"><span>核查报告 · 2026-12-07</span><span class="dot"></span><span>为「一坊烟火」谢公坊账号对标整理</span></div>
+    <h1>中国有没有<br>「景区 <span class="q">+</span> 微短剧」账号案例？</h1>
+    <p class="lead">有出圈案例，但要先说清一个关键区别：<strong>目前能核实的出圈剧，几乎都不是景区自己运营的连载账号</strong>，而是「文旅局 / 广电局 + 平台 + 影视公司 / MCN」联合出品，播在芒果TV、抖音剧场等平台。景区官方账号的主流仍是风光短视频 + 直播卖票。<strong>和谢公坊体量最接近、最值得对标的，是浙江武义的《带你去个好地方》</strong>——同样 12 集、县域文旅参与、抖音独播。</p>
+    <p class="meta">本页所有数字均来自公开报道 / 官方发布 / 行业报告，逐条标注来源与口径；冲突或未核实的数字单独标出，不混用。</p>
+
+    <div class="correct" role="note">
+      <h2>⚠ 先纠正两个常见误传（已核实）</h2>
+      <ul>
+        <li>《我的归途有风》取景地是 <b>四川乐山</b>，不是甘孜。甘孜出圈靠的是丁真短视频 / 宣传片，不是微短剧。</li>
+        <li>《一梦枕星河》取景地是 <b>江苏苏州平江路</b>，不是洛阳。合作方是江苏文旅 / 广电系统与芒果TV。</li>
+      </ul>
+    </div>
+
+    <div class="stats" aria-label="行业总量背景">
+      <div class="stat"><div class="n">162 部</div><div class="l">广电总局「跟着微短剧去旅行」计划截至 2024 年 12 月已发布推荐剧目（原定目标 100 部）</div></div>
+      <div class="stat"><div class="n">76 亿+</div><div class="l">仅抖音相关话题累计播放量；其中播放破亿的剧 21 部</div></div>
+      <div class="stat"><div class="n">38 部</div><div class="l">推荐剧目中非遗方向数量；景区与生态文明方向 36 部</div></div>
+      <div class="stat"><div class="n">0 个</div><div class="l">本次核查找到的「景区自营连载微短剧账号」已核实案例 —— 这是一个空白点</div></div>
+    </div>
+    <p class="warn"><b>数据口径提醒：</b>同一部剧常同时出现三个数字 —— 正片播放量、抖音话题播放量、全网曝光量，三者不能混用。下文遇到冲突一律并列标注，不替你取舍。来源：川观新闻 / 环球时报、DataEye《2024年微短剧行业白皮书》转述。</p>
+  </header>
+
+  <nav class="filters" aria-label="案例筛选">
+    <div class="filters-inner">
+      <button class="fbtn" data-filter="all" aria-pressed="true">全部案例</button>
+      <button class="fbtn" data-filter="small" aria-pressed="false">中小景区 · 最值得对标</button>
+      <button class="fbtn" data-filter="head" aria-pressed="false">头部出圈剧</button>
+      <button class="fbtn" data-filter="official" aria-pressed="false">景区官方账号现状</button>
+    </div>
+  </nav>
+
+  <!-- 中小景区 -->
+  <section data-group="small">
+    <div class="sec-head"><h2>中小景区 / 县域案例</h2><span class="sub">和谢公坊体量最接近的一组，优先看这一组</span></div>
+    <p class="sec-desc">头部大制作的预算和资源县级项目复制不了。这一组是镇、县、4A 级小景区和村级的真实做法 —— 集数、合作方式、线下承接都更可参照。</p>
+    <div class="grid">
+
+      <article class="card" data-cat="small">
+        <div class="card-top"><h3><span class="place">浙江 · 金华武义</span>《带你去个好地方》</h3><span class="badge badge-star">★ 最值得对标</span></div>
+        <div class="facts"><span class="fact"><b>12 集</b> · 抖音独播</span><span class="fact">之江电影集团合作</span><span class="fact">之影传媒 + 容量短剧出品</span></div>
+        <div class="metrics">
+          <div class="metric"><div class="v">2000 万</div><div class="k">播放量（截至 2024-12-29）· 点赞 45 万</div></div>
+          <div class="metric"><div class="v">510.06 万人次</div><div class="k">2024 年 1–8 月武义全域游客，同比 +13.1%；过夜游客 192.57 万人次，同比 +18.92%</div></div>
+        </div>
+        <p>主角是自媒体人「小茅先生」，串联武义温泉小镇、坛头村、俞源太极星象村 —— 剧中场景就是线下能去、能玩的产品。和一坊烟火一样是 12 集体量，这是全页最贴近的参照。</p>
+        <div class="hedge amber">国庆花田美地接待 30 万人次、收入 2500 万元为多家转载，未见武义官方原始报表，与剧的因果关系未核实。</div>
+        <div class="src">来源：数英（2024-12-13，已核全文）<a href="https://www.digitaling.com/articles/1297554.html" target="_blank" rel="noopener">digitaling.com/articles/1297554</a>；川观新闻 <a href="https://cbgc.scol.com.cn/news/5842268" target="_blank" rel="noopener">cbgc.scol.com.cn/news/5842268</a></div>
+      </article>
+
+      <article class="card" data-cat="small">
+        <div class="card-top"><h3><span class="place">陕西 · 宝鸡长乐塬（4A）</span>《长乐长歌》</h3><span class="badge badge-ok">2026 年最新</span></div>
+        <div class="facts"><span class="fact">2026-01-30 上线</span><span class="fact">抖音 / 红果 / 西影视频</span><span class="fact">西影视频 + 宝鸡市委宣传部 + 市文旅集团</span></div>
+        <div class="metrics">
+          <div class="metric"><div class="v">破 2 亿</div><div class="k">上线 3 天抖音相关话题播放量</div></div>
+          <div class="metric"><div class="v">客流 +约120%</div><div class="k">景区自报：较上线前提升；周末较此前均值 +130%，线上搜索热度涨 3 倍</div></div>
+        </div>
+        <p>讲 1938 年申新纺纱厂西迁宝鸡建窑洞工厂。景区同步推「观剧门票八折」，文创销售增长 —— 是少数把「看剧」直接和「买票」挂钩的小景区案例。</p>
+        <div class="hedge amber">客流数字为景区提供，未见第三方审计；文创增长无具体数字。</div>
+        <div class="src">来源：腾讯新闻 <a href="https://news.qq.com/rain/a/20260214A03BOJ00" target="_blank" rel="noopener">news.qq.com/rain/a/20260214A03BOJ00</a>；宝鸡日报 <a href="https://www.baojinews.com.cn/2/2twlm/wh/553734.shtml" target="_blank" rel="noopener">baojinews.com.cn</a></div>
+      </article>
+
+      <article class="card" data-cat="small">
+        <div class="card-top"><h3><span class="place">浙江 · 温州曹村镇</span>《飞扬的青春》</h3><span class="badge badge-mut">镇级案例</span></div>
+        <div class="facts"><span class="fact">2024 年春节上线</span><span class="fact">「跟着微短剧去旅行」首批推介</span></div>
+        <div class="metrics">
+          <div class="metric"><div class="v">近 20 万人次</div><div class="k">播出后曹村全域游客累计接待，同比增长超 30%</div></div>
+          <div class="metric"><div class="v">无公开数据</div><div class="k">正片播放量无公开数字；「全网曝光破 1.1 亿+」口径不明</div></div>
+        </div>
+        <p>大学生回乡创业题材，把滑翔伞、田园采摘、剧本杀等线下项目直接写进剧情 —— 小地方靠「剧里出现的都能线下玩」承接流量。</p>
+        <div class="hedge">「民宿订单暴涨 300%」仅见 36氪 / 投资界转述，未见曹村官方报表，标注未核实。</div>
+        <div class="src">来源：新华网 / 光明日报转载 <a href="http://www.xinhuanet.com/ent/20240313/a0cd02ac4de546c58b3a80599241c6b2/c.html" target="_blank" rel="noopener">xinhuanet.com</a>；36氪 <a href="https://www.36kr.com/p/3380173231449857" target="_blank" rel="noopener">36kr.com/p/3380173231449857</a></div>
+      </article>
+
+      <article class="card" data-cat="small">
+        <div class="card-top"><h3><span class="place">四川 · 凉山州</span>《凉山小厨娘》</h3><span class="badge badge-mut">非遗 + 美食</span></div>
+        <div class="facts"><span class="fact">彝族题材</span><span class="fact">入选「跟着微短剧去旅行」第六批推荐</span></div>
+        <div class="metrics">
+          <div class="metric"><div class="v">超 1.3 亿</div><div class="k">全网播放（西昌市政府工作报告口径）；流媒体网 2025-06-09 称超 9400 万，时点不同</div></div>
+          <div class="metric"><div class="v">无公开数据</div><div class="k">凉山客流 / 收入增量无公开数字</div></div>
+        </div>
+        <p>彝族少女厨师参加厨神争霸赛，彝族服饰、美食、民俗是情节本身，不是背景板 —— 和一坊烟火「非遗先行、故事先行」的思路最像。</p>
+        <div class="hedge amber">「凉山彝族 / 彝族美食搜索指数同比 +186%、+177%」未见原始指数来源。</div>
+        <div class="src">来源：西昌市政府工作报告 <a href="https://www.xichang.gov.cn/zfxxgk/zfxxgknr/qtfdxx/zfgzbg_15892/202605/t20260521_2983128.html" target="_blank" rel="noopener">xichang.gov.cn</a>；流媒体网 <a href="https://lmtw.com/mzw/content/detail/id/243321" target="_blank" rel="noopener">lmtw.com</a></div>
+      </article>
+
+      <article class="card" data-cat="small">
+        <div class="card-top"><h3><span class="place">广东 · 茂名高州</span>潭底村 / 滩底村「短剧基地」</h3><span class="badge badge-mut">村级模式</span></div>
+        <div class="facts"><span class="fact">不是单一账号，是全村做短剧基地</span><span class="fact">高州每年拨 500 万元支持剧本与制作</span></div>
+        <div class="metrics">
+          <div class="metric"><div class="v">超 1.5 亿</div><div class="k">潭底村《新荔想》在抖音 / 快手 / 微信累计播放，全村取景荔枝产业</div></div>
+          <div class="metric"><div class="v">150 多部</div><div class="k">滩底村近 200 个剧组产出的三农微短剧数量</div></div>
+        </div>
+        <p>周末民宿餐饮常需提前预订，村里设短剧数字媒体服务中心。启示是另一种路径：不只做一个账号，而是把拍摄本身变成产业。</p>
+        <div class="hedge">村集体创收同一报道一处称超 500 万元、一处称超 300 万元，冲突未核实；荔枝季直播卖超 100 万公斤、收入超 1000 万元引自央视网旗下 Pandashorts，未见原始销售报表。</div>
+        <div class="src">来源：中国日报 <a href="https://mobile.chinadaily.com.cn/cn/html5/2026-01/15/content_007_6967f2b9ed50ccabe1520580.htm" target="_blank" rel="noopener">chinadaily.com.cn</a>；搜狐 <a href="https://3g.k.sohu.com/t/n1081030690" target="_blank" rel="noopener">sohu.com</a>；Pandashorts <a href="https://pandashorts.cri.cn/20260113/a80f645a-7c10-4fb3-9a38-d72fcfbb7003.html" target="_blank" rel="noopener">pandashorts.cri.cn</a></div>
+      </article>
+
+      <article class="card" data-cat="small">
+        <div class="card-top"><h3><span class="place">湖南 · 常德桃花源</span>《你的岛屿已抵达》</h3><span class="badge badge-ok">合作模式最清晰</span></div>
+        <div class="facts"><span class="fact">湖南卫视 / 芒果TV</span><span class="fact">全程取景桃花源</span></div>
+        <div class="metrics">
+          <div class="metric"><div class="v">超 2.5 亿</div><div class="k">全网累计曝光（截至 2024-03-15）；抖音话题破 1.21 亿，微博话题阅读 1.26 亿</div></div>
+          <div class="metric"><div class="v">100+ 名</div><div class="k">剧组在当地招募的群演人数</div></div>
+        </div>
+        <p>分工值得抄：桃花源管委会、常德市城发集团免费提供场地与配套服务，剧组用本地群演；另有报道称获桃花源景区与番茄小说商业冠名。吸引游客打卡，但无公开客流 / 收入数字。</p>
+        <div class="hedge amber">播放量另有 6364 万（36氪，疑为正片口径）与「超 2 亿」（腾讯转载）两种说法，冲突未核实。</div>
+        <div class="src">来源：荆楚网转载中国青年报（2024-03-18，已核全文）<a href="http://news.cnhubei.com/content/2024-03/18/content_17577053.html" target="_blank" rel="noopener">news.cnhubei.com</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 头部 -->
+  <section data-group="head">
+    <div class="sec-head"><h2>头部出圈剧</h2><span class="sub">数据最全，但资源门槛也最高</span></div>
+    <p class="sec-desc">这一组适合写进策划案做「行业已有成功先例」的论证，不适合当执行对标 —— 出品方都是平台 + 头部影视公司量级。</p>
+    <div class="grid">
+
+      <article class="card" data-cat="head">
+        <div class="card-top"><h3><span class="place">四川 · 乐山</span>《我的归途有风》</h3><span class="badge badge-ok">数据最全</span></div>
+        <div class="facts"><span class="fact"><b>18 集</b> · 2024-02-16 抖音上线</span><span class="fact">抖音 + 华策影视联合出品</span><span class="fact">《去有风的地方》衍生剧</span></div>
+        <div class="metrics">
+          <div class="metric"><div class="v">超 1.9 亿</div><div class="k">正片播放量；单集最高破 2500 万</div></div>
+          <div class="metric"><div class="v">200 万+ 人次</div><div class="k">2024 年五一乐山 43 家 A 级景区接待游客，同比 +45.5%</div></div>
+        </div>
+        <p>都市白领回乐山挖掘非遗美食：跷脚牛肉、灯影锅盔、变脸、扎染。五一期间乐山门票收入破 3000 万元。</p>
+        <div class="hedge amber">门票收入数字引自流媒体网，未见乐山官方报表原文。</div>
+        <div class="src">来源：36氪转载骨朵 <a href="https://www.36kr.com/p/2999486416091529" target="_blank" rel="noopener">36kr.com/p/2999486416091529</a>；流媒体网 <a href="https://lmtw.com/mzw/content/detail/id/235076" target="_blank" rel="noopener">lmtw.com</a></div>
+      </article>
+
+      <article class="card" data-cat="head">
+        <div class="card-top"><h3><span class="place">江苏 · 苏州平江路</span>《一梦枕星河》</h3><span class="badge badge-mut">非洛阳</span></div>
+        <div class="facts"><span class="fact">2024-05-23 芒果TV首播</span><span class="fact">江苏文旅 / 广电 + 芒果TV</span><span class="fact">后登陆湖南卫视、新加坡媒体</span></div>
+        <div class="metrics">
+          <div class="metric"><div class="v">2 亿次</div><div class="k">前端播放量；抖音话题超 5 亿次</div></div>
+          <div class="metric"><div class="v">+103%</div><div class="k">播出期间小红书 / 去哪儿「平江路」「苏州」搜索量环比增长</div></div>
+        </div>
+        <p>取景平江历史文化街区、盘门景区、唐寅故居、金鸡湖；苏扇非遗传承人 + 海归古城保护工程师，融入苏绣、宋锦、缂丝、评弹。无公开的平江路客流 / 门票增量数字。</p>
+        <div class="hedge amber">另一口径称截至 2024-06-26 播放量超 1.5 亿，与 2 亿前端量时点 / 口径不同。</div>
+        <div class="src">来源：网易 / 江苏广电口径 <a href="https://m.163.com/dy/article/KKEC20QC0550D6TP.html" target="_blank" rel="noopener">163.com</a>；另 <a href="https://www.163.com/dy/article/KP0RDGL605346936.html" target="_blank" rel="noopener">163.com/dy/article/KP0RDGL6</a></div>
+      </article>
+
+      <article class="card" data-cat="head">
+        <div class="card-top"><h3><span class="place">福建 · 泉州惠安</span>《我等海风拥抱你》</h3><span class="badge badge-mut">转化无量化</span></div>
+        <div class="facts"><span class="fact">2023-06-12 芒果TV独播</span><span class="fact">芒果TV大芒计划 + 福建省广电局 / 无锡广电集团</span></div>
+        <div class="metrics">
+          <div class="metric"><div class="v">破 1.4 亿</div><div class="k">上线 17 天正片播放量</div></div>
+          <div class="metric"><div class="v">无公开数据</div><div class="k">泉州官方客流 / 收入增量未检索到</div></div>
+        </div>
+        <p>取景惠安小岞沙滩、青山湾、鲤城县后街，讲海洋环保 + 闽南风俗。南方网称「直接带动泉州旅游热潮」，但没有可引用的客流数字。</p>
+        <div class="src">来源：中国日报网转载江西网络台 <a href="http://cn.chinadaily.com.cn/a/202307/10/WS64ab98b3a310ba94c5615909.html" target="_blank" rel="noopener">chinadaily.com.cn</a></div>
+      </article>
+
+      <article class="card" data-cat="head">
+        <div class="card-top"><h3><span class="place">青海日月山 / 连云港花果山</span>《大王别慌张》</h3><span class="badge badge-warn">口径冲突 · 慎用</span></div>
+        <div class="facts"><span class="fact">北京局 + 爱奇艺选送制作</span><span class="fact">古代传奇题材，置景呼应两处 5A 景区</span></div>
+        <div class="metrics">
+          <div class="metric"><div class="v">12.4 亿</div><div class="k">抖音话题播放量（DataEye《2024年微短剧行业白皮书》）</div></div>
+          <div class="metric"><div class="v">约 5962 万</div><div class="k">播放量（36氪 / 骨朵）—— 与左栏不是同一个口径</div></div>
+        </div>
+        <p>剧情植入熊猫表演、套票住宿、网红探景区。无公开的取景地客流带动数字。引用时必须注明是话题量还是正片量，否则数字会差 20 倍。</p>
+        <div class="src">来源：DataEye 白皮书转述 <a href="https://news.qq.com/rain/a/20250107A08P2M00" target="_blank" rel="noopener">news.qq.com</a>；36氪 <a href="https://www.36kr.com/p/2999486416091529" target="_blank" rel="noopener">36kr.com</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 官方账号 -->
+  <section data-group="official">
+    <div class="sec-head"><h2>景区官方账号的真实做法</h2><span class="sub">反证：大景区也不走连载微短剧路线</span></div>
+    <p class="sec-desc">专门核查了「景区自己运营账号做连载微短剧」这一问 —— 没找到已核实案例。下面两例说明头部景区账号实际在做什么。</p>
+    <div class="official">
+      <div class="verdict">
+        <h3>结论：这是个空白点</h3>
+        <p>本次检索未找到可核实的「景区自营连载微短剧账号」。汇报时可以把这点讲成机会（还没人占住这个位置），但不要虚构对标账号。</p>
+      </div>
+      <article class="card" data-cat="official">
+        <h3><span class="place" style="display:block;font-size:13px;color:var(--rust);margin-bottom:3px">河南 · 洛阳老君山（5A）</span>官方抖音：只做风光</h3>
+        <div class="metrics">
+          <div class="metric"><div class="v">188.5 万</div><div class="k">粉丝；累计发布 2048 条，获赞 2955.3 万</div></div>
+          <div class="metric"><div class="v">门票+索道</div><div class="k">抖音电商在卖的组合产品</div></div>
+        </div>
+        <p>内容是古建筑、云海、日出、雪景等 4K 景观实录。论文同时批评其短视频同质化严重、缺乏剧情设计与深度文化叙事。</p>
+        <div class="hedge amber">粉丝 / 获赞为论文引用时点数据，未在抖音核实实时数，论文未注明统计日期。</div>
+        <div class="src">来源：汉斯《洛阳老君山旅游景区网络营销问题分析》（2025-05）<a href="https://pdf.hanspub.org/ecl_2314091.pdf" target="_blank" rel="noopener">pdf.hanspub.org</a></div>
+      </article>
+      <article class="card" data-cat="official">
+        <h3><span class="place" style="display:block;font-size:13px;color:var(--rust);margin-bottom:3px">杭州 · 宋城演艺 / 千古情</span>官方账号：视频 + 直播卖票</h3>
+        <p>公司董秘 2025-10-27 在互动平台答复：抖音官方账号以发布短视频为主，突出景区和演出特色；官方旗舰店 / 自营店及各千古情景区直播间均有门票销售。</p>
+        <p class="note">无公开的连载微短剧集数、播放量或涨粉数据。</p>
+        <div class="src">来源：新浪财经 <a href="https://finance.sina.com.cn/stock/relnews/dongmiqa/2025-10-27/doc-infvixhi9642081.shtml" target="_blank" rel="noopener">finance.sina.com.cn</a></div>
+      </article>
+    </div>
+
+    <article class="card" data-cat="official" style="margin-top:14px">
+      <div class="card-top"><h3><span class="place">四川 · 甘孜 / 理塘</span>丁真 —— 不是微短剧，别当微短剧对标</h3><span class="badge badge-warn">模式不同</span></div>
+      <div class="metrics">
+        <div class="metric"><div class="v">超 12 亿次</div><div class="k">2020 年 11 月丁真 7 秒短视频走红后 10 天内相关话题播放量；《丁真的世界》72 小时播放超 7 亿次</div></div>
+        <div class="metric"><div class="v">110 万 → 319.2 万</div><div class="k">理塘年接待游客：2019 年约 110 万人次 → 2023 年 319.2 万人次；甘孜 13 家景区 10 日内接待量增长超 110%</div></div>
+      </div>
+      <p>机制是人物 IP + 免票 + 持续短视频运营，不是连载剧情账号。可以借鉴「立一个真人 IP」，不能拿来证明「连载微短剧能带客流」。</p>
+      <div class="src">来源：36氪转载执惠 <a href="https://www.36kr.com/p/1539317106627334" target="_blank" rel="noopener">36kr.com/p/1539317106627334</a></div>
+    </article>
+  </section>
+
+  <p class="empty" id="emptyMsg">这个分类下没有案例卡片，换一个分类看看。</p>
+
+  <!-- 变现 -->
+  <section>
+    <div class="sec-head"><h2>变现方式与投入产出</h2><span class="sub">有公开信息的才列，没有的直接写无公开数据</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:22%">变现方式</th><th style="width:38%">有公开信息的案例</th><th>金额 / 效果（口径）</th></tr></thead>
+        <tbody>
+          <tr><td>门票及景区收入</td><td>乐山《我的归途有风》五一 43 家 A 级景区</td><td>门票收入破 3000 万元（流媒体网转述，未见官方报表）</td></tr>
+          <tr><td>门票折扣引流</td><td>长乐塬《长乐长歌》「观剧门票八折」</td><td>景区自报客流 +120%，无收入数字</td></tr>
+          <tr><td>抖音电商卖票</td><td>老君山卖门票+索道组合；宋城直播间卖门票</td><td>无公开销售额</td></tr>
+          <tr><td>品牌冠名 / 植入</td><td>桃花源《你的岛屿已抵达》获桃花源景区 + 番茄小说冠名</td><td>无公开冠名费</td></tr>
+          <tr><td>文创 / 农产品</td><td>长乐塬文创销售增长；高州荔枝直播</td><td>长乐塬无数字；高州超 100 万公斤、超 1000 万元，未见原始报表</td></tr>
+          <tr><td>线下体验 / 线路</td><td>武义俞源 / 花田美地；余杭联名「冬日暖游畅享包」</td><td>余杭「间接拉动消费超 500 万元」为全区一季度文旅口径，非单剧归因</td></tr>
+          <tr><td>直播带货 / 商单</td><td>文旅剧普遍无公开商单收入</td><td>无公开数据；商业短剧的广告植入、分账模式不适用于文旅定制剧</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="correct" style="margin-top:14px;border-left-color:var(--navy)">
+      <h2>投入产出：公开信息不支持「靠微短剧回本」</h2>
+      <ul>
+        <li>成本参考（通用行业数据，非文旅剧单部审计）：传统真人短剧单部普遍 <b style="color:var(--ink)">50 万–100 万元</b>，AI 短剧约 10 万–20 万元；AI 漫剧每分钟成本已从近 1.5 万元降至约 1500 元（二手转述）。</li>
+        <li>36氪 / 骨朵引述制作方：文旅短剧「难以复制商业短剧的一夜暴富」，制作方接单多为积累经验；各地文旅部门一般不给制作方下播放量 KPI，「顺利拍完上线即可」。</li>
+        <li><b style="color:var(--ink)">立项口径建议：按「宣传品 + 引流品」立项，不要按盈利项目立项。</b>目前无单个文旅剧的公开 ROI。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 借鉴与坑 -->
+  <section>
+    <div class="sec-head"><h2>对「一坊烟火」最有用的部分</h2></div>
+    <div class="take">
+      <div class="take-card good">
+        <h3>✅ 最值得借鉴的 3 点</h3>
+        <ol>
+          <li><b>学武义 / 曹村的「小而具体 + 线下可打卡」</b>12 集 × 2–3 分钟与武义体量一致。每集讲一个唐风习俗 / 客家非遗，并对应谢公坊内一个可拍照、可体验、可消费的点位。它们的客流增量来自「剧中场景 = 线下产品」，不是单纯播放量。</li>
+          <li><b>学桃花源 / 长乐塬的合作分工</b>小剧场出场地、演员、非遗资源与线下承接（门票、演出票、研学包），专业团队出剧本与拍摄，文旅部门出备案与传播支持；上线同期推「观剧享票价优惠 / 剧中同款体验」，避免剧火了票卖不出去。</li>
+          <li><b>学凉山 / 苏州的「非遗先行、故事先行」</b>先有一个能独立成立的人物与冲突（厨神赛、传承人守艺），非遗和风光是情节的解法，不是背景板。谢公坊的优势是真人演绎可复用：剧中演员即剧场演员，线上剧集即线下演出的预告片 + 衍生品。</li>
+        </ol>
+      </div>
+      <div class="take-card risk">
+        <h3>⚠ 最需要注意的 5 个坑</h3>
+        <ul>
+          <li><b>投入大、回本难</b>无靠分账 / 广告回本的公开案例。先定「宣传预算」口径，并锁定文旅扶持或品牌冠名分摊成本。</li>
+          <li><b>断更 = 一次性宣传片</b>多数文旅剧只有一部、播完即「查无此剧」。立项时就排好第二季选题和花絮 / 演员日常 / 非遗科普等填充内容，预留至少 3 个月更新人力。</li>
+          <li><b>版权与合规</b>剧本、音乐、字体、图片、片段逐项授权，委托剧本著作权归属写入合同。2026-09-01《微短剧发展管理办法》施行分类备案与发行许可，2026-12-01 起专项治理要求「凡播必审、全量人审」。唐风 / 穿越题材提前确认备案路径，勿用「穿越」作核心卖点。</li>
+          <li><b>同质化与「命题作文」</b>最常见的批评是写成「景点 + 非遗堆砌的广告」。每集须有一个非遗技艺解决的具体难题，而不是「介绍一个习俗」。</li>
+          <li><b>数据归因</b>假期客流增长常叠加免票、天气等因素。汇报时只写「播出同期客流 / 搜索量变化」，不要写成「微短剧直接带来 X 万元收入」，除非有票务系统同款核销数据。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 未核实 -->
+  <section>
+    <div class="unverified">
+      <h3>未核实 · 不建议写进策划案当主证据</h3>
+      <ul>
+        <li><b>《恋恋青瓷》（台州黄岩沙埠窑）：</b>网传全网播放破千万、首月游客同比 +62%、文创销售额翻番 —— 本次检索未找到黄岩官方或主流媒体原始报道，仅见聚合稿，记为未核实。</li>
+        <li><b>《Ta说南宋》带动德寿宫月客流环比 +37.2%：</b>同样仅见低可信度聚合稿，未核实。</li>
+        <li><b>长汀本地扶持政策：</b>本次未检索长汀 / 龙岩 / 福建的微短剧扶持与备案属地细则，需要另行核查后再写进方案。</li>
+        <li><b>所有文旅剧的单部制作成本、ROI、商单 / 冠名费：</b>无公开审计或合同数据，本页未编造。</li>
+      </ul>
+      <p>未核实来源（仅作标注）：<a href="https://www.cnu.com.cn/trends/202606/232601.html" target="_blank" rel="noopener">cnu.com.cn/trends/202606/232601</a>；合规来源：新浪财经 <a href="https://finance.sina.com.cn/jjxw/2026-12-02/doc-inkatmfe6943651.shtml" target="_blank" rel="noopener">finance.sina.com.cn（2026-12-02）</a>；余杭背景：浙江文旅厅 <a href="https://ct.zj.gov.cn/art/2025/10/30/art_1229678763_5669513.html" target="_blank" rel="noopener">ct.zj.gov.cn</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <h3>主要来源（按正文引用）</h3>
+    <ol>
+      <li>36氪转载骨朵《文旅短剧的致命伤》 <a href="https://www.36kr.com/p/2999486416091529" target="_blank" rel="noopener">36kr.com/p/2999486416091529</a>（索引核对，该站全文打开受限）</li>
+      <li>荆楚网转载中国青年报《你的岛屿已抵达》（2024-03-18，已核全文） <a href="http://news.cnhubei.com/content/2024-03/18/content_17577053.html" target="_blank" rel="noopener">news.cnhubei.com</a></li>
+      <li>川观新闻 / 环球时报《“微短剧＋”如何赋能地方文旅？》（2025-01-11，已核全文） <a href="https://cbgc.scol.com.cn/news/5842268" target="_blank" rel="noopener">cbgc.scol.com.cn/news/5842268</a></li>
+      <li>数英《带你去个好地方》（2024-12-13，已核全文） <a href="https://www.digitaling.com/articles/1297554.html" target="_blank" rel="noopener">digitaling.com/articles/1297554</a></li>
+      <li>网易 / 江苏广电《推动江苏文旅资源“借剧出圈”》 <a href="https://m.163.com/dy/article/KKEC20QC0550D6TP.html" target="_blank" rel="noopener">163.com</a></li>
+      <li>新华网《微短剧：从高流量走向高质量》 <a href="http://www.xinhuanet.com/ent/20240313/a0cd02ac4de546c58b3a80599241c6b2/c.html" target="_blank" rel="noopener">xinhuanet.com</a></li>
+      <li>腾讯新闻《长乐长歌》、宝鸡日报、西昌市政府工作报告、汉斯老君山论文、新浪财经宋城演艺答复等，见各案例卡片内链接。</li>
+    </ol>
+    <p class="foot-note">研究时间：2026-12-07。口径说明：正片播放量、话题播放量、全网曝光量为不同统计口径，本页并列呈现、未做换算；标注「未核实」「景区自报」「转述」的数字，引用到策划案或汇报中时请保留同样的限定词。</p>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var btns = document.querySelectorAll('.fbtn');
+  var cards = document.querySelectorAll('[data-cat]');
+  var sections = document.querySelectorAll('[data-group]');
+  var empty = document.getElementById('emptyMsg');
+  function apply(f){
+    var visible = 0;
+    cards.forEach(function(c){
+      var show = (f==='all' || c.getAttribute('data-cat')===f);
+      c.classList.toggle('hidden', !show);
+      if(show) visible++;
+    });
+    sections.forEach(function(s){
+      var g = s.getAttribute('data-group');
+      var showSec = (f==='all' || g===f);
+      // official group also contains cards; hide whole section when filtered out, except keep verdict visible only in official/all
+      s.style.display = showSec ? '' : 'none';
+    });
+    empty.style.display = visible===0 ? 'block' : 'none';
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      apply(b.getAttribute('data-filter'));
+      window.scrollTo({top: document.querySelector('.filters').offsetTop - 4, behavior:'smooth'});
+    });
+  });
+})();
+</script>
+</body>
+</html>
